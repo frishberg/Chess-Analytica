@@ -3,19 +3,20 @@ import json
 import os
 from Board import Board
 
+
 def import_json_from_url(url: str):
     """
-    Imports a JSON from a given URL
+    - imports a JSON from a given URL
 
     Parameters
     ------------------------------
     url : str
-        the given URL to import the JSON from
+        - the given URL to import the JSON from
     
     Returns
     -------
     dict
-        the JSON from the given URL
+        - the JSON from the given URL
     """
     with urllib.request.urlopen(url) as url:
         data = json.loads(url.read().decode())
@@ -23,35 +24,56 @@ def import_json_from_url(url: str):
 
 def sort_moves_and_frequencies(moves: list, frequencies: list):
     """
-    Sorts a list of moves and frequencies (whose indexes correspond) by frequency.  This is used to check the most frequent moves in a game, and is thus used for the move_table() and most_common_move() methods.
+    - sorts a list of moves and frequencies (whose indexes correspond) by frequency.  
+    - this is used to check the most frequent moves in a game, and is thus used for the 
+      move_table() and most_common_move() methods.
     
-    Example: 
-    [Move.from_uci('g1f3'), Move.from_uci('d2d4'), Move.from_uci('d1h5')], [158, 26, 27] -> [Move.from_uci('g1f3'), Move.from_uci('d1h5'), Move.from_uci('d2d4')], [158, 27, 26]
+      e.g. 
+      [
+        Move.from_uci('g1f3'), 
+        Move.from_uci('d2d4'), 
+        Move.from_uci('d1h5')
+      ], 
+      [158, 26, 27] 
+
+      -> 
+
+      [
+        Move.from_uci('g1f3'), 
+        Move.from_uci('d1h5'),
+        Move.from_uci('d2d4')
+      ], 
+      [158, 27, 26]
     
     Parameters
     ------------------------------
     moves : list
-        the list of moves to sort (by frequency)
+        - the list of moves to sort (by frequency)
     frequencies : list
-        the list of frequencies to sort
+        - the list of frequencies to sort
 
     Returns
     -------
     list
-        the sorted list of moves (by frequency)
+        - the sorted list of moves (by frequency)
     list
-        the sorted list of frequencies
+        - the sorted list of frequencies
     """
-    for i in range(len(frequencies)) :
-        for j in range(i+1, len(frequencies)) :
-            if (frequencies[i] < frequencies[j]) :
+    for i in range(len(frequencies)):
+        for j in range(i+1, len(frequencies)):
+            if (frequencies[i] < frequencies[j]):
                 temp = frequencies[i]
+
                 frequencies[i] = frequencies[j]
                 frequencies[j] = temp
+
                 temp = moves[i]
+
                 moves[i] = moves[j]
                 moves[j] = temp
+
     return moves, frequencies
+
 
 class Profile:
     """
