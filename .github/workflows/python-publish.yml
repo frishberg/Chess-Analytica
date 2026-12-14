@@ -6,23 +6,49 @@ on:
       - main
 
 jobs:
-  publish:
+  test:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install stockfish (for the evaluate() tests)
+        run: |
+          sudo apt-get install -y stockfish
+          echo "/usr/games" >> $GITHUB_PATH
+
+      - name: Run tests
+        run: python run_tests.py
+
+  publish:
+    needs: test #only publishes if all of the tests passed
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
-          pip install setuptools wheel
+          pip install build
           pip install -e .
 
       - name: Build and package
-        run: python setup.py sdist bdist_wheel
+        run: python -m build
 
       - name: Publish to PyPI
         env:

@@ -6,8 +6,8 @@ project = 'Chess-Analytica'
 copyright = '2023, Frishberg'
 author = 'Aron Frishberg'
 
-release = '0.1'
-version = '1.0.3'
+release = '2.0.1'
+version = '2.0.1'
 
 # -- General configuration
 

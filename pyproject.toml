@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-analytica"
+version = "2.0.1"
+description = "Making chess analytics easy."
+readme = "README.rst"
+license = {text = "MIT"}
+authors = [
+    {name = "Aron Frishberg", email = "frishberg@uchicago.edu"},
+]
+requires-python = ">=3.8"
+dependencies = [
+    "chess",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Games/Entertainment :: Board Games",
+    "Topic :: Games/Entertainment :: Turn Based Strategy",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Documentation = "https://chess-analytica.readthedocs.io"
+Repository = "https://github.com/frishberg/Chess-Analytica"
+
+[tool.setuptools]
+packages = ["chess_analytica"]
+include-package-data = true
